@@ -25,10 +25,8 @@ public:
 	virtual void Tick(float DeltaTime) override;
 
 	UPROPERTY(EditAnywhere)
-		UStaticMeshComponent* MEsh;
+		UStaticMeshComponent* Mesh;
 
 	UPROPERTY(EditAnywhere)
 		UArrowComponent* PivotArrow;
-
-
 };
