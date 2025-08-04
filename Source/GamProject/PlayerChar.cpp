@@ -35,6 +35,7 @@ void APlayerChar::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
+	// updates stat progress bars every frame using tick event
 	playerUI->UpdateBars(Health, Hunger, Stamina);
 
 	if (isBuilding) {

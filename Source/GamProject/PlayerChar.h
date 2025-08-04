@@ -10,7 +10,7 @@
 #include "BuildingPart.h"
 #include "PlayerWidget.h"
 #include "PlayerWidget2.h"
-#include "PlayerWidget3.h"
+#include "PlayerWidget3.h" // include PlayerWidget3
 #include "PlayerChar.generated.h"
 
 UCLASS()
@@ -90,6 +90,7 @@ public:
 	UPROPERTY()
 		ABuildingPart* spawnedPart;
 
+	// references the function that we created
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 		UPlayerWidget3* playerUI;
 
