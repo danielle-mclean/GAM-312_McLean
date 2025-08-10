@@ -28,6 +28,12 @@ void APlayerChar::BeginPlay()
 	
 	FTimerHandle StatsTimerHandle;
 	GetWorld()->GetTimerManager().SetTimer(StatsTimerHandle, this, &APlayerChar::DecreaseStats, 2.0f, true);
+
+	// sets initial values to zero for the two functions if objWidget is valid when the game begins
+	if (objWidget) {
+		objWidget->UpdatebuildObj(0.0f);
+		objWidget->UpdatematOBJ(0.0f);
+	}
 }
 
 // Called every frame
@@ -115,6 +121,11 @@ void APlayerChar::FindObject()
 					{
 						GiveResource(resourceValue, hitName);
 
+						//increases matsCollected based on the resource collected, and updates the objective widget
+						matsCollected = matsCollected + resourceValue;
+
+						objWidget-> UpdatematOBJ(matsCollected);
+
 						check(GEngine != nullptr);
 						GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Red, TEXT("Resource Collected"));
 
@@ -136,6 +147,10 @@ void APlayerChar::FindObject()
 	}
 	else {
 		isBuilding = false;
+		//adds 1 to objectsBuilt if isBuilding is false
+		objectsBuilt = objectsBuilt + 1.0f;
+
+		objWidget->UpdatebuildObj(objectsBuilt);
 	}
 }
 

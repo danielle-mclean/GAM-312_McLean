@@ -10,7 +10,8 @@
 #include "BuildingPart.h"
 #include "PlayerWidget.h"
 #include "PlayerWidget2.h"
-#include "PlayerWidget3.h" // include PlayerWidget3
+#include "PlayerWidget3.h"
+#include "ObjectiveWidget.h" // include ObjectiveWidget
 #include "PlayerChar.generated.h"
 
 UCLASS()
@@ -90,9 +91,18 @@ public:
 	UPROPERTY()
 		ABuildingPart* spawnedPart;
 
-	// references the function that we created
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 		UPlayerWidget3* playerUI;
+
+	// three Uproperties for the objective widget
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+		UObjectiveWidget* objWidget;
+
+	UPROPERTY()
+		float objectsBuilt;
+
+	UPROPERTY()
+		float matsCollected;
 
 	UFUNCTION(BlueprintCallable)
 		void SetHealth(float amount);
