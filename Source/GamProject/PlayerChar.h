@@ -11,7 +11,7 @@
 #include "PlayerWidget.h"
 #include "PlayerWidget2.h"
 #include "PlayerWidget3.h"
-#include "ObjectiveWidget.h" // include ObjectiveWidget
+#include "ObjectiveWidget2.h" // include ObjectiveWidget2
 #include "PlayerChar.generated.h"
 
 UCLASS()
@@ -96,7 +96,7 @@ public:
 
 	// three Uproperties for the objective widget
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-		UObjectiveWidget* objWidget;
+		UObjectiveWidget2* objWidget;
 
 	UPROPERTY()
 		float objectsBuilt;

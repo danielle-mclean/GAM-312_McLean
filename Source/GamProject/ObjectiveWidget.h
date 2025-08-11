@@ -13,12 +13,5 @@ UCLASS()
 class GAMPROJECT_API UObjectiveWidget : public UUserWidget
 {
 	GENERATED_BODY()
-	
-public:
-	// two functions to update the user widget
-	UFUNCTION(BlueprintImplementableEvent)
-		void UpdatematOBJ(float matsCollected);
-	
-	UFUNCTION(BlueprintImplementableEvent)
-		void UpdatebuildObj(float objectsBuilt);
+
 };
