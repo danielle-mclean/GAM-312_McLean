@@ -34,6 +34,7 @@ public:
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
+	// five functions to move the player character around the game world
 	UFUNCTION()
 		void MoveForward(float axisValue);
 
@@ -49,9 +50,11 @@ public:
 	UFUNCTION()
 		void FindObject();
 
+	// camera component
 	UPROPERTY(VisibleAnywhere)
 		UCameraComponent* PlayerCamComp;
 
+	// player stats
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Player Stats")
 		float Health = 100.0f;
 
@@ -61,6 +64,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Player Stats")
 		float Stamina = 100.0f;
 
+	// collectible resources
 	UPROPERTY(EditAnywhere, Category = "Resources")
 		int Wood;
 
@@ -76,9 +80,11 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Resources")
 		TArray<FString> ResourcesNameArray;
 
+	// decal
 	UPROPERTY(EditAnywhere, Category = "HitMarker")
 		UMaterialInterface* hitDecal;
 
+	// building Uproperties
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Building Supplies")
 		TArray<int> BuildingArray;
 
@@ -104,6 +110,7 @@ public:
 	UPROPERTY()
 		float matsCollected;
 
+	// functions to set player stats
 	UFUNCTION(BlueprintCallable)
 		void SetHealth(float amount);
 
@@ -122,6 +129,7 @@ public:
 	UFUNCTION(BlueprintCallable)
 		void UpdateResources(float woodAmount, float stoneAmount, FString buildingObject);
 
+	// functions to spawn and rotate building pieces
 	UFUNCTION(BlueprintCallable)
 		void SpawnBuilding(int buildingID, bool& isSuccess);
 

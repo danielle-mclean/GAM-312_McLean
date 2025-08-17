@@ -15,6 +15,7 @@ class GAMPROJECT_API UPlayerWidget : public UUserWidget
 	GENERATED_BODY()
 	
 public:
+	// updates player stat bars
 	UFUNCTION(BlueprintImplementableEvent)
 		void UpdateBars(float Health1, float Hunger1, float Stamina1);
 };

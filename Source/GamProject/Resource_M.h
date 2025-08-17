@@ -25,6 +25,7 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
+// Uproperties to set resource name, amount to collect per hit, and total resource amount
 UPROPERTY(EditAnywhere)
 	FString resourceName = "Wood";
 
