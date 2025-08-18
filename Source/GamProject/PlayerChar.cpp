@@ -104,7 +104,7 @@ void APlayerChar::FindObject()
 	QueryParams.bTraceComplex = true;
 	QueryParams.bReturnFaceIndex = true;
 
-	// trace to build/place building parts when isBuilding is active
+	// trace to build/place building parts. stops tick event when clicking and let's the player place a building part with LMB
 	if (!isBuilding) {
 		if (GetWorld()->LineTraceSingleByChannel(HitResult, StartLocation, EndLocation, ECC_Visibility, QueryParams))
 		{
